@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raio-X do Crédito Rural — Quanto dinheiro chega no campo da sua cidade</title>
+<meta name="description" content="Veja quanto crédito rural chega em cada município do Brasil, para quais culturas e para qual porte de produtor. Dados oficiais do Banco Central.">
+<meta name="theme-color" content="#166534">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raio-X do Crédito Rural">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://jmarcelogomesparreira-ship-it.github.io/raiox-credito-rural/">
+<meta property="og:title" content="Raio-X do Crédito Rural — Quanto dinheiro chega no campo da sua cidade?">
+<meta property="og:description" content="Crédito rural de todos os municípios do Brasil: culturas, porte do produtor, mapa e ranking. Dados oficiais do Banco Central.">
+<meta property="og:image" content="https://jmarcelogomesparreira-ship-it.github.io/raiox-credito-rural/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jmarcelogomesparreira-ship-it.github.io/raiox-credito-rural/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23166534'/><path d='M32 52V24M32 34c-8 0-13-5-14-13 8 0 13 5 14 13zM32 30c1-9 6-14 15-15-1 9-6 14-15 15z' fill='none' stroke='%23fde68a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f1; --card:#ffffff; --card2:#f5f7f2; --line:#e3e8dd; --grid:#edf1e8;
+  --ink:#17201a; --ink2:#56614f; --ink3:#8f9a88;
+  --brand:#15803d; --brand2:#166534; --brandSoft:#e7f5ec; --gold:#ca8a04; --goldSoft:#fdf3d7;
+  --grad:linear-gradient(135deg,#14532d 0%,#15803d 55%,#a16207 100%);
+  --good:#15803d; --bad:#c2410c; --badBg:#fdecdf; --goodBg:#e7f5ec; --warnBg:#fff4d6; --warn:#8a5a00;
+  --s1:#15803d; --s2:#d97706; --s3:#2563eb; --s4:#9333ea; --med:#8f9a88; --band:#eaefe4;
+  --shadow:0 1px 2px rgba(23,32,26,.04),0 8px 24px rgba(23,32,26,.06);
+  --shadowLg:0 18px 50px rgba(20,83,45,.18);
+  --r:22px; --font:"Plus Jakarta Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#0f140f; --card:#172017; --card2:#1d281d; --line:#2a372a; --grid:#223022;
+  --ink:#eef4ea; --ink2:#a9b6a3; --ink3:#7b8975; --brandSoft:#1d3a26; --goldSoft:#3a3016;
+  --goodBg:#16301f; --badBg:#3a2116; --warnBg:#3a3016; --warn:#f2c14e; --band:#223022; --shadow:none;
+  --s1:#22c55e; --s2:#f59e0b; --s3:#60a5fa; --s4:#c084fc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit} button{cursor:pointer} a{color:var(--brand)}
+.tnum{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* topo */
+.top{background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;width:460px;height:460px;right:-120px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(253,230,138,.35),transparent 65%)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:repeating-linear-gradient(100deg,transparent 0 38px,rgba(255,255,255,.035) 38px 40px);pointer-events:none}
+.bar{display:flex;align-items:center;gap:16px;height:68px;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap}
+.logo .ic{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px;margin-left:12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;padding:8px 15px;border-radius:999px;font-weight:600;font-size:14px;color:rgba(255,255,255,.88);white-space:nowrap}
+.tabs button:hover{background:rgba(255,255,255,.14)}
+.tabs button.on{background:#fff;color:var(--brand2)}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+.ibtn{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
+.ibtn:hover{background:rgba(255,255,255,.28)}
+.helpbtn{display:flex;align-items:center;gap:8px;border:0;background:#fff;color:var(--brand2);font-weight:700;border-radius:12px;padding:0 14px;height:40px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.more{position:relative}
+.menu{position:absolute;right:0;top:48px;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:var(--shadowLg);padding:8px;min-width:220px;display:none;z-index:40;border:1px solid var(--line)}
+.menu.open{display:block}
+.menu button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px}
+.menu button:hover{background:var(--card2)}
+.menu small{display:block;padding:8px 12px 4px;color:var(--ink3);font-size:12px}
+.hero{position:relative;z-index:2;padding:20px 0 96px}
+.hero h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.6px;font-weight:800;max-width:820px}
+.hero p{margin:8px 0 0;color:rgba(255,255,255,.88);font-size:16px;max-width:700px}
+.picker{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.search{position:relative;flex:0 1 380px;min-width:240px}
+.search input,.search input[type=text]{width:100%;border:0;border-radius:14px;padding:13px 16px 13px 44px;font-weight:600;background:#fff;color:#17201a;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#15803d}
+.sugs{position:absolute;left:0;right:0;top:52px;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:var(--shadowLg);z-index:50;overflow:hidden;display:none;border:1px solid var(--line)}
+.sugs button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding:11px 16px;font-weight:600}
+.sugs button:hover,.sugs button.on{background:var(--brandSoft)}
+.sugs small{color:var(--ink3);font-weight:600}
+.yr{border:0;border-radius:14px;padding:12px 14px;font-weight:700;background:rgba(255,255,255,.18);color:#fff}
+.yr option{color:#17201a}
+.chip-h{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.chip-h i{width:8px;height:8px;border-radius:50%;background:#fde68a}
+
+main{position:relative;z-index:3;margin-top:-76px;padding-bottom:60px}
+.view{display:none}
+.view.on{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;border:1px solid var(--line);min-width:0;position:relative}
+.card h2{margin:0;font-size:18px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .sub{margin:4px 0 16px;color:var(--ink2);font-size:14px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g64{grid-template-columns:3fr 2fr} .g46{grid-template-columns:2fr 3fr}
+.mt{margin-top:16px} .muted{color:var(--ink2)} .small{font-size:13px}
+
+/* kpis */
+.kpi .lb{color:var(--ink2);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.kpi .vl{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:4px;white-space:nowrap}
+.kpi .ds{font-size:12.5px;color:var(--ink3)}
+.kpi.hl{background:var(--grad);color:#fff;border:0}
+.kpi.hl .lb,.kpi.hl .ds{color:rgba(255,255,255,.85)}
+.kpi.hl .q{background:rgba(255,255,255,.25);color:#fff}
+.up{color:var(--good);font-weight:700} .dn{color:var(--bad);font-weight:700}
+.kpi.hl .up,.kpi.hl .dn{color:#fff}
+
+/* "?" */
+.q{width:22px;height:22px;border-radius:50%;border:0;background:var(--brandSoft);color:var(--brand);font-weight:800;font-size:12px;display:inline-grid;place-items:center;flex:0 0 22px}
+.q:hover{background:var(--brand);color:#fff}
+.pop{position:absolute;z-index:60;background:#17201a;color:#fff;border-radius:14px;padding:14px 16px;max-width:320px;font-size:13.5px;line-height:1.5;box-shadow:var(--shadowLg);display:none}
+.pop b{display:block;font-size:14px;margin-bottom:4px;color:#fde68a}
+.pop .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#fff;opacity:.6;font-size:16px}
+
+/* barras horizontais */
+.hb{display:flex;flex-direction:column;gap:8px}
+.hr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center}
+.hr .em{font-size:22px;text-align:center}
+.hr .nm{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.hr .nm span:last-child{color:var(--ink3);font-weight:600;font-size:12.5px;white-space:nowrap}
+.hr .tr{height:10px;border-radius:999px;background:var(--grid);margin-top:4px;overflow:hidden}
+.hr .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4ade80,var(--brand))}
+.hr .v{font-weight:800;text-align:right;white-space:nowrap;min-width:84px}
+.hr.click{cursor:pointer;border-radius:12px;padding:4px 6px;margin:-4px -6px}
+.hr.click:hover{background:var(--card2)}
+
+/* barra segmentada */
+.seg100{display:flex;height:34px;border-radius:12px;overflow:hidden;gap:2px;background:var(--card)}
+.seg100 div{display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;min-width:0;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.legend i.ln{height:3px;width:16px;border-radius:2px}
+
+/* gráficos */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#17201a;color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;box-shadow:var(--shadowLg);white-space:nowrap;z-index:70;display:none}
+.tip b{display:block;margin-bottom:4px;color:#fde68a}
+.tip .ln{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.tip .ln i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+.ax{fill:var(--ink3);font-size:11px;font-family:var(--font)}
+.gl{stroke:var(--grid);stroke-width:1}
+.empty{padding:30px;text-align:center;color:var(--ink3)}
+
+/* mapa */
+.map svg{width:100%;height:auto;display:block}
+.map path{stroke:var(--card);stroke-width:.6;cursor:pointer;transition:opacity .15s}
+.map path:hover{stroke:var(--ink);stroke-width:1.6}
+.map path.sel{stroke:#111;stroke-width:2.2}
+.scale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-top:8px}
+.scale .bar2{flex:0 0 220px;height:10px;border-radius:999px;background:linear-gradient(90deg,#eef6e9,#bbe5c3,#6cc488,#2e9e57,#14532d)}
+
+/* filtros e tabela */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select,input[type=text]{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+select:focus,input:focus{outline:3px solid rgba(21,128,61,.25);border-color:var(--brand)}
+.segs{display:inline-flex;background:var(--card2);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.segs button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink2)}
+.segs button.on{background:var(--ink);color:#fff}
+[data-theme=dark] .segs button.on{background:#fff;color:#111}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{text-align:left;color:var(--ink2);font-weight:700;font-size:12.5px;padding:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap;user-select:none}
+.tbl th.num,.tbl td.num{text-align:right}
+.tbl td{padding:10px;border-bottom:1px solid var(--grid)}
+.tbl td.num{white-space:nowrap}
+.tbl tr:hover td{background:var(--card2)}
+.tbl tr.me td{background:var(--goldSoft)}
+.tblwrap{max-height:640px;overflow:auto}
+.btn{border:0;border-radius:14px;padding:11px 16px;font-weight:700;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--brandSoft);color:var(--brand2)}
+.tipbox{display:flex;gap:12px;align-items:flex-start;background:var(--warnBg);border-radius:16px;padding:14px 16px;font-size:14px;margin-top:14px}
+.tipbox .em{font-size:20px}
+.cult{display:flex;gap:8px;flex-wrap:wrap}
+.cult button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border-radius:999px;background:var(--card2);border:2px solid transparent;font-weight:700;font-size:13.5px}
+.cult button.on{border-color:var(--brand);background:var(--brandSoft);color:var(--brand2)}
+.loading{display:flex;align-items:center;gap:10px;color:var(--ink2);padding:20px}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ajuda */
+.drawer-bg{position:fixed;inset:0;background:rgba(15,20,15,.45);backdrop-filter:blur(2px);z-index:80;display:none}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:81;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:var(--shadowLg)}
+.drawer.open{transform:none}
+.drawer header{background:var(--grad);color:#fff;padding:20px 22px;position:relative}
+.drawer header h3{margin:0;font-size:20px} .drawer header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.drawer .x{position:absolute;right:14px;top:14px;border:0;background:rgba(255,255,255,.2);color:#fff;width:34px;height:34px;border-radius:10px;font-size:18px}
+.dtabs{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dtabs button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink2)}
+.dtabs button.on{background:var(--brandSoft);color:var(--brand2)}
+.dbody{overflow:auto;padding:16px 20px 30px;flex:1}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--grid)}
+.step .n{width:30px;height:30px;border-radius:10px;background:var(--brandSoft);color:var(--brand2);font-weight:800;display:grid;place-items:center;flex:0 0 30px}
+.step b{display:block}
+.gl-item{padding:12px 0;border-bottom:1px solid var(--grid)} .gl-item b{color:var(--brand)}
+details{border-bottom:1px solid var(--grid);padding:12px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--brand);font-weight:800} details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--ink2)}
+.tour-hole{position:fixed;z-index:90;border-radius:18px;box-shadow:0 0 0 9999px rgba(15,20,15,.62);transition:all .3s;pointer-events:none}
+.tour-card{position:fixed;z-index:91;background:var(--card);color:var(--ink);border-radius:20px;padding:18px 20px;width:min(340px,calc(100vw - 24px));box-shadow:var(--shadowLg)}
+.tour-card h4{margin:0 0 6px;font-size:17px} .tour-card p{margin:0;color:var(--ink2);font-size:14px}
+.tour-card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.dots{display:flex;gap:5px} .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)} .dots i.on{background:var(--brand);width:18px;border-radius:999px}
+.bnav{display:none}
+body.tv .tabs,body.tv .tools,body.tv .bnav,body.tv .q,body.tv .picker{display:none!important}
+.tvbar{display:none;position:fixed;left:0;right:0;bottom:0;height:5px;background:var(--grid);z-index:50}
+.tvbar i{display:block;height:100%;background:var(--grad);width:0}
+body.tv .tvbar{display:block}
+.tvexit{display:none;position:fixed;top:14px;right:16px;z-index:60;border:0;border-radius:12px;padding:8px 14px;background:rgba(0,0,0,.35);color:#fff;font-weight:700}
+body.tv .tvexit{display:block}
+@media (max-width:1020px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .g64,.g46,.g2{grid-template-columns:1fr}
+  .tabs{display:none}
+  .bnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--card);border-radius:22px;box-shadow:var(--shadowLg);z-index:45;padding:6px;border:1px solid var(--line)}
+  .bnav button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:16px;font-size:11px;font-weight:700;color:var(--ink3)}
+  .bnav button svg{width:22px;height:22px}
+  .bnav button.on{color:var(--brand2);background:var(--brandSoft)}
+  main{padding-bottom:110px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 14px} .g3,.g4{grid-template-columns:1fr} .card{padding:18px}
+  .helpbtn span{display:none} .helpbtn{padding:0 12px}
+  .kpi .vl{font-size:24px}
+  .search{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#inicio"><span class="ic"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M32 54V24M32 36c-9 0-14-6-15-14 9 0 14 6 15 14zM32 31c1-10 7-15 16-16-1 10-7 15-16 16z" fill="none" stroke="#fde68a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Raio-X do Crédito Rural</a>
+      <nav class="tabs" id="tabs">
+        <button data-v="inicio" class="on">Minha cidade</button>
+        <button data-v="culturas">Culturas</button>
+        <button data-v="mapa">Mapa</button>
+        <button data-v="ranking">Ranking</button>
+        <button data-v="comparar">Comparar</button>
+      </nav>
+      <div class="tools">
+        <button class="helpbtn" id="btnAjuda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.8M12 17.2v.1"/></svg><span>Ajuda</span></button>
+        <div class="more">
+          <button class="ibtn" id="btnMais" aria-label="Mais opções"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          <div class="menu" id="menu">
+            <button data-a="tour">🧭 Fazer o tour de novo</button>
+            <button data-a="tema" id="mTema">🌙 Tema escuro</button>
+            <button data-a="tv">📺 Modo TV</button>
+            <button data-a="sobre">ℹ️ Sobre os dados</button>
+            <small id="mData"></small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero">
+      <h1 id="hTitulo">Quanto crédito rural chega no campo da sua cidade?</h1>
+      <p id="hSub">Dados oficiais do Banco Central de todos os municípios do Brasil: para quais culturas vai o dinheiro, quem pega e quando.</p>
+      <div class="picker" id="tourPicker">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="text" id="busca" placeholder="Digite o nome da sua cidade…" autocomplete="off" aria-label="Buscar município">
+          <div class="sugs" id="sugs"></div>
+        </div>
+        <select class="yr" id="ano" aria-label="Ano"></select>
+        <span class="chip-h" id="chipFonte"><i></i>Banco Central · SICOR</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- MINHA CIDADE -->
+  <section class="view on" id="v-inicio">
+    <div class="grid g4" id="tourKpis">
+      <div class="card kpi hl"><div class="lb">🌾 Crédito rural no ano <button class="q" data-h="total">?</button></div><div class="vl tnum" id="k1"></div><div class="ds tnum" id="k1d"></div></div>
+      <div class="card kpi"><div class="lb">🥇 Principal cultura <button class="q" data-h="principal">?</button></div><div class="vl" id="k2" style="font-size:22px;white-space:normal;line-height:1.2"></div><div class="ds tnum" id="k2d"></div></div>
+      <div class="card kpi"><div class="lb">🗺️ Área financiada (custeio) <button class="q" data-h="area">?</button></div><div class="vl tnum" id="k3"></div><div class="ds tnum" id="k3d"></div></div>
+      <div class="card kpi"><div class="lb">🏆 Posição no estado <button class="q" data-h="posicao">?</button></div><div class="vl tnum" id="k4"></div><div class="ds tnum" id="k4d"></div></div>
+    </div>
+    <div class="grid g64 mt">
+      <div class="card" id="tourCult">
+        <h2>Para onde vai o dinheiro do custeio? <button class="q" data-h="custeio">?</button></h2>
+        <p class="sub" id="cultSub"></p>
+        <div class="hb" id="cultList"></div>
+        <p class="small muted" style="margin:12px 0 0">Toque numa cultura para ver a evolução dela.</p>
+      </div>
+      <div class="card">
+        <h2>Quem pega o crédito <button class="q" data-h="porte">?</button></h2>
+        <p class="sub">Divisão por porte do produtor, no ano escolhido</p>
+        <div class="seg100" id="porteBar"></div>
+        <div class="legend" id="porteLeg"></div>
+        <h2 style="margin-top:22px">Lavoura ou criação <button class="q" data-h="atividade">?</button></h2>
+        <p class="sub">Divisão entre atividade agrícola e pecuária</p>
+        <div class="seg100" id="ativBar"></div>
+        <div class="legend" id="ativLeg"></div>
+        <h2 style="margin-top:22px">Custeio ou investimento <button class="q" data-h="finalidade">?</button></h2>
+        <p class="sub">Dinheiro para produzir a safra × para comprar máquinas e estrutura</p>
+        <div class="seg100" id="finBar"></div>
+        <div class="legend" id="finLeg"></div>
+      </div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card" id="tourEvo">
+        <h2>Ano a ano <button class="q" data-h="evolucao">?</button></h2>
+        <p class="sub">Crédito rural contratado por ano (custeio + investimento)</p>
+        <div class="chart" id="evoChart"></div>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Custeio</span><span><i style="background:var(--s2)"></i>Investimento</span></div>
+      </div>
+      <div class="card">
+        <h2>Quando o dinheiro chega <button class="q" data-h="meses">?</button></h2>
+        <p class="sub" id="mesSub">Crédito contratado mês a mês no ano escolhido</p>
+        <div class="chart" id="mesChart"></div>
+      </div>
+    </div>
+    <div class="card mt">
+      <h2>No que os produtores investem <button class="q" data-h="investimento">?</button></h2>
+      <p class="sub" id="invSub"></p>
+      <div class="hb" id="invList"></div>
+    </div>
+  </section>
+
+  <!-- CULTURAS -->
+  <section class="view" id="v-culturas">
+    <div class="card">
+      <h2>Escolha uma cultura <button class="q" data-h="cultura">?</button></h2>
+      <p class="sub" id="cSub"></p>
+      <div class="cult" id="cBtns"></div>
+    </div>
+    <div class="grid g3 mt" id="cKpis"></div>
+    <div class="grid g2 mt">
+      <div class="card"><h2 id="cEvoT"></h2><p class="sub">Crédito de custeio por ano</p><div class="chart" id="cEvo"></div></div>
+      <div class="card"><h2 id="cHaT"></h2><p class="sub">Quanto é financiado, em média, por hectare <button class="q" data-h="porha">?</button></p><div class="chart" id="cHa"></div><div class="legend" id="cHaLeg"></div></div>
+    </div>
+    <div class="card mt">
+      <h2 id="cTopT"></h2>
+      <p class="sub">Municípios do estado que mais receberam custeio para essa cultura no ano. Toque para abrir.</p>
+      <div class="hb" id="cTop"></div>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section class="view" id="v-mapa">
+    <div class="card">
+      <div class="filters">
+        <div class="segs" id="mNivel"><button data-s="uf" class="on">Municípios do estado</button><button data-s="br">Brasil por estado</button></div>
+        <select id="mUf"></select>
+        <select id="mMed"></select>
+      </div>
+      <div class="grid g64">
+        <div><div class="map" id="mapa"><div class="loading"><span class="spin"></span>Carregando mapa…</div></div>
+          <div class="scale"><span>Menos</span><span class="bar2"></span><span>Mais</span></div></div>
+        <div>
+          <h2 id="mTit"></h2>
+          <p class="sub" id="mSub"></p>
+          <div class="hb" id="mTop"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section class="view" id="v-ranking">
+    <div class="card">
+      <div class="filters">
+        <select id="rUf"></select>
+        <select id="rMed"></select>
+        <input type="text" id="rBusca" placeholder="🔍 Procurar município…">
+        <button class="btn ghost" id="rCsv">⬇ Baixar planilha (CSV)</button>
+        <span class="muted small" id="rCount"></span>
+      </div>
+      <div class="tblwrap" style="max-height:70vh"><table class="tbl tnum" id="rTab"></table></div>
+    </div>
+  </section>
+
+  <!-- COMPARAR -->
+  <section class="view" id="v-comparar">
+    <div class="card">
+      <h2>Compare até 4 cidades <button class="q" data-h="comparar">?</button></h2>
+      <p class="sub">Escolha cidades de qualquer estado. A primeira é a cidade selecionada no topo.</p>
+      <div class="filters" id="cmpSel"></div>
+      <div class="chart" id="cmpChart"></div>
+      <div class="legend" id="cmpLeg"></div>
+    </div>
+    <div class="card mt"><div class="tblwrap"><table class="tbl tnum" id="cmpTab"></table></div></div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="view" id="v-sobre">
+    <div class="grid g2">
+      <div class="card">
+        <h2>De onde vêm os números</h2>
+        <p>Todos os dados são do <b>Banco Central do Brasil</b>, do <b>SICOR</b> (Sistema de Operações do Crédito Rural), pela API pública <b>Olinda</b>. Todo contrato de crédito rural feito por banco ou cooperativa é registrado no SICOR.</p>
+        <ul>
+          <li><b>Custeio</b> e <b>investimento</b> por município e por produto, de 2019 até o último mês divulgado.</li>
+          <li>O valor é o que foi <b>contratado</b> no mês, no município onde fica o empreendimento.</li>
+          <li><b>Porte</b>: Pronaf (agricultura familiar), Pronamp (médio produtor) e Demais (sem programa ou outros programas).</li>
+        </ul>
+        <p>Um robô (GitHub Actions) busca os dados novos todo mês, com um script em Python.</p>
+      </div>
+      <div class="card">
+        <h2>Como ler com cuidado</h2>
+        <ul>
+          <li><b>Não mostra quem pegou o crédito.</b> Por causa do sigilo bancário, o BC não divulga CPF nem CNPJ.</li>
+          <li><b>Usina grande quase não aparece aqui.</b> Ela se financia mais por outras vias (exportação, CRA, debêntures, BNDES, CPR). O painel mostra o crédito que chega <b>no campo</b>: produtores, fornecedores de cana, pecuaristas.</li>
+          <li><b>Comercialização e industrialização ficam de fora</b>, porque o BC não divulga essas finalidades por município e produto.</li>
+          <li>O ano corrente é <b>parcial</b>: vai só até o último mês divulgado.</li>
+          <li>Valores em reais da época, sem correção pela inflação.</li>
+        </ul>
+        <p class="muted small">Projeto de portfólio de Marcelo José Gomes Parreira · Python, HTML, CSS e JavaScript · <a href="https://github.com/jmarcelogomesparreira-ship-it" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/marcelo-jos%C3%A9-gomes-parreira-101b352ab" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bnav" id="bnav">
+  <button data-v="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Cidade</button>
+  <button data-v="culturas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V10M12 14c-4 0-6-3-7-7 4 0 6 3 7 7zM12 12c.5-4.5 3-7 7-7.5-.5 4.5-3 7-7 7.5z"/></svg>Culturas</button>
+  <button data-v="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mapa</button>
+  <button data-v="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Ranking</button>
+  <button data-v="comparar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Comparar</button>
+</nav>
+
+<div class="drawer-bg" id="dBg"></div>
+<aside class="drawer" id="drawer"><header><h3>Central de ajuda</h3><p>Tudo explicado de um jeito simples</p><button class="x" id="dX">✕</button></header>
+<div class="dtabs" id="dTabs"><button data-t="como" class="on">Como usar</button><button data-t="glossario">Glossário</button><button data-t="faq">Dúvidas</button></div><div class="dbody" id="dBody"></div></aside>
+<div class="pop" id="pop"></div><div class="tip" id="tip"></div>
+<div class="tvbar"><i id="tvProg"></i></div><button class="tvexit" id="tvExit">Sair do modo TV ✕</button>
+
+<script src="dados/brasil.js"></script>
+<script src="dados/geo/BR.js"></script>
+<script>
+(function(){
+"use strict";
+const BR=window.BR;
+if(!BR){document.querySelector('main').innerHTML='<div class="card empty">Não encontrei <b>dados/brasil.js</b>. Rode <code>python coleta.py</code>.</div>';return;}
+const $=s=>document.querySelector(s);
+const el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=(v,d=0)=>v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=v=>{if(v==null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e9)return 'R$ '+nf(v/1e9,a>=1e10?1:2)+' bi';if(a>=1e6)return 'R$ '+nf(v/1e6,a>=1e8?0:1)+' mi';if(a>=1e3)return 'R$ '+nf(v/1e3,0)+' mil';return 'R$ '+nf(v,0);};
+const moneyAx=v=>{const a=Math.abs(v);if(a>=1e9)return nf(v/1e9,1)+' bi';if(a>=1e6)return nf(v/1e6,a>=1e7?0:1)+' mi';if(a>=1e3)return nf(v/1e3,0)+' mil';return nf(v,0);};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ANOS=BR.anos,NA=ANOS.length,ULT=ANOS[NA-1];
+const anoLabel=a=>a===ULT&&BR.ultimoMes<12?`${a} (até ${MES[BR.ultimoMes-1]})`:String(a);
+const UFN={AC:'Acre',AL:'Alagoas',AM:'Amazonas',AP:'Amapá',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MG:'Minas Gerais',MS:'Mato Grosso do Sul',MT:'Mato Grosso',PA:'Pará',PB:'Paraíba',PE:'Pernambuco',PI:'Piauí',PR:'Paraná',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RO:'Rondônia',RR:'Roraima',RS:'Rio Grande do Sul',SC:'Santa Catarina',SE:'Sergipe',SP:'São Paulo',TO:'Tocantins'};
+const UFS=Object.keys(BR.ufs).sort((a,b)=>UFN[a].localeCompare(UFN[b],'pt-BR'));
+const MUNS=Object.entries(BR.muns).map(([ib,m])=>({ib,n:m.n,uf:m.uf,c:m.c,i:m.i,k:norm(m.n)}));
+const tot=(m,k)=>(m.c[k]||0)+(m.i[k]||0);
+
+/* emojis por cultura */
+const EMO=[[/irriga/i,'💧'],[/\bcana/i,'🎋'],[/bovino|gado|leite/i,'🐄'],[/soja/i,'🫛'],[/milho/i,'🌽'],[/caf[eé]/i,'☕'],[/lim[aã]o/i,'🍋'],[/laranja|citr/i,'🍊'],[/su[ií]no/i,'🐖'],[/ave|frango|galin/i,'🐔'],[/feij[aã]o/i,'🫘'],[/algod/i,'☁️'],[/arroz/i,'🍚'],[/trigo/i,'🌾'],[/batata/i,'🥔'],[/mandioca/i,'🍠'],[/uva/i,'🍇'],[/banana/i,'🍌'],[/tomate/i,'🍅'],[/alho/i,'🧄'],[/cebola/i,'🧅'],[/seringueira|borracha/i,'🌳'],[/eucalipto|pinus|floresta/i,'🌲'],[/peixe|tilápia|pescado/i,'🐟'],[/ovino|caprino/i,'🐐'],[/trator|colheit|máquin|maquin|implement/i,'🚜'],[/caminh|veícul|veicul/i,'🚚'],[/irriga/i,'💧'],[/armaz|silo|galp/i,'🏚️'],[/cooperad|insumo/i,'🧪'],[/pastag|forrag|capim/i,'🌿'],[/outros/i,'➕']];
+const emo=p=>(EMO.find(e=>e[0].test(p))||[0,'🌾'])[1];
+
+/* estado */
+const S={ib:null,uf:null,ano:BR.ultimoMes===12?ULT:ULT-1,cult:null};
+const ia=a=>ANOS.indexOf(a);
+let tela='inicio';
+
+/* ---------- carregamento sob demanda ---------- */
+const cache={};
+function load(src){if(cache[src])return cache[src];return cache[src]=new Promise((ok,err)=>{const s=el('script',{src});s.onload=ok;s.onerror=()=>{delete cache[src];err(new Error(src));};document.head.append(s);});}
+const loadUF=uf=>load(`dados/uf/${uf}.js`).then(()=>window.UF_DADOS[uf]);
+const loadGeo=uf=>load(`dados/geo/${uf}.js`).then(()=>window.GEO[uf]);
+
+/* ---------- tooltip e "?" ---------- */
+const tip=$('#tip');
+function showTip(h,x,y){tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let L=x+14,T=y-hh-12;if(L+w>innerWidth-8)L=x-w-14;if(T<8)T=y+16;tip.style.left=(L+scrollX)+'px';tip.style.top=(T+scrollY)+'px';}
+const hideTip=()=>tip.style.display='none';
+addEventListener('scroll',hideTip,{passive:true});
+const HELP={
+  total:['Crédito rural no ano','Soma de todo o crédito de custeio e de investimento contratado por produtores do município no ano. Comparado com o ano anterior.'],
+  principal:['Principal cultura','A cultura ou criação que mais recebeu crédito de custeio na cidade no ano escolhido.'],
+  area:['Área financiada','Soma dos hectares que entraram nos contratos de custeio. Uma área pode ser financiada mais de uma vez no ano, por exemplo em duas safras.'],
+  posicao:['Posição no estado','Lugar do município no ranking do estado pelo total de crédito rural no ano. 1º = o que mais recebeu.'],
+  custeio:['Custeio','É o dinheiro para bancar a safra ou a criação: sementes, adubo, defensivos, ração, combustível, mão de obra. Paga-se de volta depois da colheita.'],
+  porte:['Porte do produtor','Pronaf é a linha da agricultura familiar (juros menores). Pronamp é para o médio produtor. "Demais" é o crédito sem programa especial, normalmente de produtores maiores e empresas.'],
+  atividade:['Lavoura ou criação','Agrícola = lavouras (cana, soja, milho, café…). Pecuária = criação de animais (gado de corte e de leite, porcos, aves…).'],
+  finalidade:['Custeio × investimento','Custeio paga as despesas da safra. Investimento compra coisas que duram vários anos: trator, colheitadeira, irrigação, galpão, correção do solo.'],
+  evolucao:['Ano a ano','Mostra se o crédito rural no município cresceu ou caiu. O último ano pode estar incompleto. Os valores não são corrigidos pela inflação.'],
+  meses:['Quando o dinheiro chega','O crédito acompanha o calendário da roça: costuma concentrar antes do plantio. Cada barra é o total contratado no mês.'],
+  investimento:['Investimentos','Os itens em que os produtores mais investiram no ano: máquinas, estrutura, correção do solo, animais…'],
+  cultura:['Culturas','Escolha uma cultura para ver como o crédito para ela evolui no município, quanto é financiado por hectare e quais cidades do estado mais recebem.'],
+  porha:['Por hectare','Valor do custeio dividido pela área financiada. Mostra quanto o banco libera, em média, para cada hectare daquela cultura.'],
+  comparar:['Comparar','Coloque lado a lado cidades de qualquer estado para ver qual recebe mais crédito e como isso mudou com os anos.'],
+};
+const pop=$('#pop');let popFor=null;
+document.addEventListener('click',e=>{
+  const q=e.target.closest('.q');
+  if(q){e.preventDefault();e.stopPropagation();const h=HELP[q.dataset.h];if(!h)return;if(popFor===q&&pop.style.display==='block'){pop.style.display='none';popFor=null;return;}
+    popFor=q;pop.innerHTML=`<button class="x">✕</button><b>${h[0]}</b>${h[1]}`;pop.style.display='block';
+    const r=q.getBoundingClientRect(),w=pop.offsetWidth,hh=pop.offsetHeight;let L=r.left+scrollX-w/2+11;L=Math.max(10+scrollX,Math.min(L,scrollX+innerWidth-w-10));let T=r.bottom+scrollY+8;if(r.bottom+hh+16>innerHeight)T=r.top+scrollY-hh-8;pop.style.left=L+'px';pop.style.top=T+'px';return;}
+  if(!e.target.closest('.pop')||e.target.closest('.pop .x')){pop.style.display='none';popFor=null;}
+  if(!e.target.closest('.more'))$('#menu').classList.remove('open');
+  if(!e.target.closest('.search'))$('#sugs').style.display='none';
+});
+
+/* ---------- gráficos ---------- */
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1)));const f=x/p;return (f<1.5?1:f<3?2:f<7?5:10)*p;}
+/* barras agrupadas: groups=[label], series=[{nome,cor,vals}] */
+function barChart(box,{labels,series,height=260,fmt=money,axfmt=moneyAx,hl=-1,stack=false}){
+  box.innerHTML='';const W=Math.max(box.clientWidth,260),H=height,pl=54,pr=8,pt=10,pb=28;
+  const vals=stack?labels.map((_,i)=>series.reduce((s,x)=>s+(x.vals[i]||0),0)):series.flatMap(s=>s.vals);
+  const mx=Math.max(1,...vals);const step=niceStep(mx/4),top=Math.ceil(mx/step)*step;
+  const Y=v=>pt+(1-v/top)*(H-pt-pb),n=labels.length,gw=(W-pl-pr)/n,ns=stack?1:series.length,bw=Math.min(36,(gw*.72)/ns);
+  let g='';for(let v=0;v<=top+1e-9;v+=step)g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${axfmt(v)}</text>`;
+  labels.forEach((l,i)=>{const cx=pl+gw*i+gw/2;if(i===hl)g+=`<rect x="${pl+gw*i+2}" y="${pt}" width="${gw-4}" height="${H-pt-pb}" rx="8" fill="var(--band)"/>`;
+    g+=`<text class="ax" x="${cx}" y="${H-8}" text-anchor="middle" ${i===hl?'style="font-weight:800;fill:var(--ink)"':''}>${esc(l)}</text>`;
+    if(stack){let acc=0;series.forEach((s,k)=>{const v=s.vals[i]||0;if(v<=0)return;const y1=Y(acc+v),y0=Y(acc);const isTop=k===series.length-1||series.slice(k+1).every(z=>!(z.vals[i]>0));g+=`<path d="${roundTop(cx-bw/2,y1,bw,Math.max(0,y0-y1-(acc>0?2:0)),isTop?4:0)}" fill="${s.cor}"/>`;acc+=v;});}
+    else series.forEach((s,k)=>{const v=s.vals[i]||0;const x=cx-(bw*ns)/2+k*bw+1,h=Y(0)-Y(v);if(v>0)g+=`<path d="${roundTop(x,Y(v),bw-2,h,4)}" fill="${s.cor}"/>`;});
+    g+=`<rect class="hit" data-i="${i}" x="${pl+gw*i}" y="${pt}" width="${gw}" height="${H-pt-pb}" fill="transparent"/>`;});
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`;
+  box.querySelectorAll('.hit').forEach(r=>{r.addEventListener('mousemove',e=>{const i=+r.dataset.i;let h=`<b>${esc(labels[i])}</b>`;series.forEach(s=>h+=`<div class="ln"><span><i style="background:${s.cor}"></i>${esc(s.nome)}</span><span class="tnum">${fmt(s.vals[i]||0)}</span></div>`);if(series.length>1)h+=`<div class="ln"><span>Total</span><span class="tnum">${fmt(series.reduce((a,s)=>a+(s.vals[i]||0),0))}</span></div>`;showTip(h,e.clientX,e.clientY);});r.addEventListener('mouseleave',hideTip);r.addEventListener('touchstart',e=>{const t=e.touches[0];r.dispatchEvent(new MouseEvent('mousemove',{clientX:t.clientX,clientY:t.clientY}));},{passive:true});});
+}
+function roundTop(x,y,w,h,r){r=Math.min(r,w/2,h);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`;}
+function lineChart(box,{labels,series,height=300,fmt=money,axfmt=moneyAx}){
+  box.innerHTML='';const W=Math.max(box.clientWidth,260),H=height,pl=54,pr=14,pt=10,pb=28;
+  const all=series.flatMap(s=>s.vals.filter(v=>v!=null));if(!all.length){box.innerHTML='<div class="empty">Sem dados</div>';return;}
+  const mx=Math.max(1,...all),step=niceStep(mx/4),top=Math.ceil(mx/step)*step,n=labels.length;
+  const X=i=>pl+(n<2?0:i/(n-1))*(W-pl-pr),Y=v=>pt+(1-v/top)*(H-pt-pb);
+  let g='';for(let v=0;v<=top+1e-9;v+=step)g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${axfmt(v)}</text>`;
+  labels.forEach((l,i)=>g+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${esc(l)}</text>`);
+  series.forEach(s=>{let d='',pen=false;s.vals.forEach((v,i)=>{if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true;});g+=`<path d="${d}" fill="none" stroke="${s.cor}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;s.vals.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${s.cor}" stroke="var(--card)" stroke-width="1.5"/>`;});});
+  g+=`<line class="xh" y1="${pt}" y2="${H-pb}" stroke="var(--ink3)" stroke-dasharray="3 3" style="display:none"/><rect class="hit" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent"/>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`;
+  const svg=box.querySelector('svg'),xh=svg.querySelector('.xh'),hit=svg.querySelector('.hit');
+  const at=e=>{const r=svg.getBoundingClientRect(),p=e.touches?e.touches[0]:e,i=Math.max(0,Math.min(n-1,Math.round(((p.clientX-r.left)*W/r.width-pl)/(W-pl-pr)*(n-1))));xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='';let h=`<b>${esc(labels[i])}</b>`;series.forEach(s=>{if(s.vals[i]!=null)h+=`<div class="ln"><span><i style="background:${s.cor}"></i>${esc(s.nome)}</span><span class="tnum">${fmt(s.vals[i])}</span></div>`;});showTip(h,r.left+X(i)*r.width/W,p.clientY);};
+  hit.addEventListener('mousemove',at);hit.addEventListener('touchstart',at,{passive:true});hit.addEventListener('mouseleave',()=>{xh.style.display='none';hideTip();});
+}
+function hbars(box,items,{fmt=money,sub=null,click=null,max=null}){
+  const mx=max??Math.max(1,...items.map(x=>x.v));
+  box.innerHTML=items.length?items.map((x,i)=>`<div class="hr${click?' click':''}" data-i="${i}"><span class="em"${/º|^[A-Z]{2}$/.test(x.em||'')?' style="font-size:13px;font-weight:800;color:var(--ink3)"':''}>${x.em||''}</span><div style="min-width:0"><div class="nm"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n)}</span><span>${sub?sub(x):''}</span></div><div class="tr"><i style="width:${Math.max(1.5,x.v/mx*100)}%"></i></div></div><span class="v tnum">${fmt(x.v)}</span></div>`).join(''):'<div class="empty">Sem registros neste ano</div>';
+  if(click)box.querySelectorAll('.hr').forEach(r=>r.addEventListener('click',()=>click(items[r.dataset.i])));
+}
+function seg100(barEl,legEl,parts){
+  const t=parts.reduce((s,p)=>s+p.v,0)||1;
+  barEl.innerHTML=parts.filter(p=>p.v>0).map(p=>{const pc=p.v/t*100;return `<div style="flex:${pc} 0 0;background:${p.cor}" title="${esc(p.n)}: ${nf(pc,0)}%">${pc>=9?nf(pc,0)+'%':''}</div>`;}).join('')||'<div style="flex:1;background:var(--grid);color:var(--ink3)">sem dados</div>';
+  legEl.innerHTML=parts.map(p=>`<span><i style="background:${p.cor}"></i>${esc(p.n)}: <b class="tnum">${money(p.v)}</b></span>`).join('');
+}
+
+/* ---------- navegação ---------- */
+const HERO={inicio:['Quanto crédito rural chega no campo da sua cidade?','Dados oficiais do Banco Central de todos os municípios do Brasil: para quais culturas vai o dinheiro, quem pega e quando.'],
+  culturas:['Cana, soja, gado, café… quanto vai pra cada um?','Veja a evolução do crédito por cultura e as cidades que mais recebem.'],
+  mapa:['Onde o crédito rural se concentra?','Mapa de todos os municípios do estado, ou do Brasil por estado.'],
+  ranking:['Quais cidades mais recebem crédito rural?','Todos os municípios do estado em ordem, com filtro e planilha.'],
+  comparar:['Sua cidade contra as vizinhas.','Compare até 4 cidades de qualquer lugar do Brasil.'],
+  sobre:['Como este painel funciona.','Fonte dos dados, metodologia e cuidados na hora de interpretar.']};
+function ir(v,scroll=true){tela=v;document.querySelectorAll('#tabs button,#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('#hTitulo').textContent=HERO[v][0];$('#hSub').textContent=HERO[v][1];hideTip();pop.style.display='none';render();if(scroll&&scrollY>200)scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'','#'+v+(S.ib?'&'+S.ib:''));}catch(e){}}
+document.querySelectorAll('#tabs,#bnav').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(b.dataset.v);}));
+$('#btnMais').addEventListener('click',e=>{e.stopPropagation();$('#menu').classList.toggle('open');});
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#menu').classList.remove('open');({tour:()=>{ir('inicio');setTimeout(tourStart,300);},tema:()=>tema(document.documentElement.dataset.theme==='dark'?'light':'dark'),tv:()=>tv(true),sobre:()=>ir('sobre')})[b.dataset.a]();});
+$('#mData').textContent='Atualizado em '+new Date(BR.atualizado).toLocaleDateString('pt-BR');
+
+/* ano */
+ANOS.slice().reverse().forEach(a=>$('#ano').append(new Option(anoLabel(a),a)));
+$('#ano').value=S.ano;$('#ano').addEventListener('change',()=>{S.ano=+$('#ano').value;render();});
+
+/* busca */
+const busca=$('#busca'),sugs=$('#sugs');let sugIdx=0,sugList=[];
+function sugRender(){const q=norm(busca.value.trim());if(q.length<2){sugs.style.display='none';return;}
+  sugList=MUNS.filter(m=>m.k.includes(q)).sort((a,b)=>(a.k.startsWith(q)?0:1)-(b.k.startsWith(q)?0:1)||tot(b,NA-2)-tot(a,NA-2)).slice(0,8);sugIdx=0;
+  sugs.innerHTML=sugList.map((m,i)=>`<button data-i="${i}" class="${i===0?'on':''}">${esc(m.n)}<small>${m.uf}</small></button>`).join('')||'<div style="padding:12px 16px;color:var(--ink3)">Nenhuma cidade encontrada</div>';sugs.style.display='block';}
+busca.addEventListener('input',sugRender);busca.addEventListener('focus',()=>{busca.select();});
+busca.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sugIdx=(sugIdx+(e.key==='ArrowDown'?1:-1)+sugList.length)%sugList.length;sugs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===sugIdx));}if(e.key==='Enter'&&sugList[sugIdx]){escolher(sugList[sugIdx].ib);}});
+sugs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)escolher(sugList[b.dataset.i].ib);});
+function escolher(ib){const m=BR.muns[ib];if(!m)return;S.ib=ib;S.uf=m.uf;$('#mUf').value=m.uf;$('#rUf').value=m.uf;S.cult=null;busca.value=`${m.n} (${m.uf})`;sugs.style.display='none';busca.blur();try{localStorage.setItem('rx-mun',ib);}catch(e){}render();try{history.replaceState(null,'','#'+tela+'&'+ib);}catch(e){}}
+
+/* ---------- MINHA CIDADE ---------- */
+async function renderInicio(){
+  const d=await loadUF(S.uf),m=d.muns[S.ib];const k=ia(S.ano),kp=k-1;
+  if(!m){$('#k1').textContent='—';return;}
+  const tt=x=>(m.c[x]||0)+(m.i[x]||0),t=tt(k),tp=kp>=0?tt(kp):null;
+  $('#k1').textContent=money(t);
+  const parcial=S.ano===ULT&&BR.ultimoMes<12;
+  $('#k1d').innerHTML=tp?(parcial?`${anoLabel(S.ano)} · ano ainda incompleto`:`<span class="${t>=tp?'up':'dn'}">${t>=tp?'▲':'▼'} ${nf(Math.abs(t/tp-1)*100,0)}%</span> em relação a ${ANOS[kp]}`):anoLabel(S.ano);
+  const pr=Object.entries(m.pc).filter(([n])=>n!=='Outros').sort((a,b)=>(b[1][k]||0)-(a[1][k]||0))[0];
+  if(pr&&pr[1][k]){$('#k2').textContent=emo(pr[0])+' '+pr[0];$('#k2d').textContent=`${money(pr[1][k])} · ${nf(pr[1][k]/(m.c[k]||1)*100,0)}% do custeio`;}else{$('#k2').textContent='—';$('#k2d').textContent='sem custeio no ano';}
+  $('#k3').textContent=m.ac[k]?nf(m.ac[k])+' ha':'—';$('#k3d').textContent=m.ac[k]&&m.c[k]?`média de ${money(m.c[k]/m.ac[k])} por hectare`:'';
+  const ord=Object.entries(d.muns).map(([ib,x])=>[ib,(x.c[k]||0)+(x.i[k]||0)]).sort((a,b)=>b[1]-a[1]);
+  const pos=ord.findIndex(x=>x[0]===S.ib)+1;$('#k4').textContent=pos?pos+'º':'—';$('#k4d').textContent=`de ${ord.filter(x=>x[1]>0).length} municípios de ${UFN[S.uf]}`;
+  // culturas
+  const pc=Object.entries(m.pc).map(([n,v])=>({n,v:v[k]||0,em:emo(n),a:(m.pa[n]||[])[k]||0})).filter(x=>x.v>0).sort((a,b)=>(a.n==='Outros')-(b.n==='Outros')||b.v-a.v);
+  const ct=m.c[k]||1;
+  $('#cultSub').textContent=`${m.n} · ${anoLabel(S.ano)} · total de custeio ${money(m.c[k])}`;
+  hbars($('#cultList'),pc,{sub:x=>`${nf(x.v/ct*100,0)}%${x.a?' · '+nf(x.a)+' ha':''}`,click:x=>{if(x.n!=='Outros'){S.cult=x.n;ir('culturas');}}});
+  // porte, atividade, finalidade
+  const po=m.po||{};seg100($('#porteBar'),$('#porteLeg'),[{n:'Pronaf (familiar)',v:(po.Pronaf||[])[k]||0,cor:'#86efac'},{n:'Pronamp (médio)',v:(po.Pronamp||[])[k]||0,cor:'#22a35a'},{n:'Demais (grandes e outros)',v:(po.Demais||[])[k]||0,cor:'#14532d'}]);
+  const at=m.at||{};seg100($('#ativBar'),$('#ativLeg'),[{n:'🌱 Agrícola',v:(at['Agrícola']||[])[k]||0,cor:'#15803d'},{n:'🐄 Pecuária',v:(at['Pecuária']||[])[k]||0,cor:'#b45309'}]);
+  seg100($('#finBar'),$('#finLeg'),[{n:'Custeio',v:m.c[k]||0,cor:'var(--s1)'},{n:'Investimento',v:m.i[k]||0,cor:'var(--s2)'}]);
+  // ano a ano
+  barChart($('#evoChart'),{labels:ANOS.map(a=>a===ULT&&BR.ultimoMes<12?a+'*':String(a)),series:[{nome:'Custeio',cor:'var(--s1)',vals:m.c},{nome:'Investimento',cor:'var(--s2)',vals:m.i}],stack:true,hl:k});
+  // meses
+  const me=m.me[k]||[];const nm=S.ano===ULT?BR.ultimoMes:12;
+  $('#mesSub').textContent=`Crédito contratado mês a mês em ${anoLabel(S.ano)}`;
+  barChart($('#mesChart'),{labels:MES.slice(0,12),series:[{nome:'Crédito',cor:'var(--s1)',vals:me.map((v,i)=>i<nm?v:0)}]});
+  // investimentos
+  const pi=Object.entries(m.pi).map(([n,v])=>({n,v:v[k]||0,em:emo(n)})).filter(x=>x.v>0).sort((a,b)=>(a.n==='Outros')-(b.n==='Outros')||b.v-a.v);
+  $('#invSub').textContent=`${m.n} · ${anoLabel(S.ano)} · total investido ${money(m.i[k])}`;
+  hbars($('#invList'),pi,{sub:x=>m.i[k]?nf(x.v/m.i[k]*100,0)+'%':''});
+}
+
+/* ---------- CULTURAS ---------- */
+async function renderCulturas(){
+  const d=await loadUF(S.uf),m=d.muns[S.ib],k=ia(S.ano);
+  const lista=Object.entries(m.pc).filter(([n])=>n!=='Outros').sort((a,b)=>b[1].reduce((s,x)=>s+x,0)-a[1].reduce((s,x)=>s+x,0)).map(([n])=>n);
+  if(!lista.length){$('#cBtns').innerHTML='<span class="muted">Sem custeio registrado nesta cidade.</span>';return;}
+  if(!S.cult||!lista.includes(S.cult))S.cult=lista.find(n=>/cana/i.test(n))||lista[0];
+  $('#cSub').textContent=`Culturas com crédito de custeio em ${m.n} (${S.uf}) entre ${ANOS[0]} e ${anoLabel(ULT)}`;
+  $('#cBtns').innerHTML=lista.map(n=>`<button class="${n===S.cult?'on':''}" data-n="${esc(n)}">${emo(n)} ${esc(n)}</button>`).join('');
+  $('#cBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cult=b.dataset.n;renderCulturas();});
+  const c=S.cult,v=m.pc[c],a=m.pa[c]||[],e=emo(c);
+  const vk=v[k]||0,share=m.c[k]?vk/m.c[k]*100:0,ha=a[k]||0;
+  let ufTot=0,ufCult=0;const ranking=[];for(const [ib,x] of Object.entries(d.muns)){const vv=(x.pc[c]||[])[k]||0;ufCult+=vv;ufTot+=x.c[k]||0;if(vv>0)ranking.push({ib,n:x.n,v:vv,a:((x.pa||{})[c]||[])[k]||0});}
+  ranking.sort((p,q)=>q.v-p.v);const pos=ranking.findIndex(r=>r.ib===S.ib)+1;
+  const kv=(l,val,ds,hl)=>`<div class="card kpi${hl?' hl':''}"><div class="lb">${l}</div><div class="vl tnum">${val}</div><div class="ds tnum">${ds}</div></div>`;
+  $('#cKpis').innerHTML=kv(`${e} ${esc(c)} em ${esc(m.n)}`,money(vk),`${nf(share,0)}% do custeio da cidade em ${anoLabel(S.ano)}`,true)+kv('🗺️ Área financiada',ha?nf(ha)+' ha':'—',ha?`${money(vk/ha)} por hectare`:'sem área informada')+kv(`🏆 Posição em ${S.uf}`,pos?pos+'º':'—',`entre ${ranking.length} cidades com crédito para ${c.toLowerCase()}`);
+  $('#cEvoT').textContent=`${e} ${c}: ano a ano`;$('#cHaT').textContent=`${e} Valor por hectare`;
+  barChart($('#cEvo'),{labels:ANOS.map(a=>a===ULT&&BR.ultimoMes<12?a+'*':String(a)),series:[{nome:c,cor:'var(--s1)',vals:v}],hl:k});
+  const ufHa=ANOS.map((_,i)=>{let vv=0,aa=0;for(const x of Object.values(d.muns)){const pv=(x.pc[c]||[])[i]||0,pa=((x.pa||{})[c]||[])[i]||0;if(pa>0){vv+=pv;aa+=pa;}}return aa?vv/aa:null;});
+  lineChart($('#cHa'),{labels:ANOS.map(String),series:[{nome:m.n,cor:'var(--s1)',vals:ANOS.map((_,i)=>a[i]?v[i]/a[i]:null)},{nome:'Média de '+S.uf,cor:'var(--s2)',vals:ufHa}],height:260,fmt:x=>money(x)+'/ha',axfmt:x=>'R$ '+moneyAx(x)});
+  $('#cHaLeg').innerHTML=`<span><i class="ln" style="background:var(--s1)"></i>${esc(m.n)}</span><span><i class="ln" style="background:var(--s2)"></i>Média de ${esc(UFN[S.uf])}</span>`;
+  $('#cTopT').textContent=`${e} Quem mais recebe crédito para ${c.toLowerCase()} em ${UFN[S.uf]}`;
+  const top=ranking.slice(0,10);if(pos>10)top.push(ranking[pos-1]);
+  hbars($('#cTop'),top.map((r,i)=>({...r,em:r.ib===S.ib?'📍':(ranking.indexOf(r)+1)+'º'})),{sub:r=>r.a?nf(r.a)+' ha':'',click:r=>escolher(r.ib)});
+}
+
+/* ---------- MAPA ---------- */
+let mNivel='uf';
+const mUf=$('#mUf'),mMed=$('#mMed');UFS.forEach(u=>mUf.append(new Option(UFN[u],u)));
+[['t','Crédito total'],['c','Só custeio'],['i','Só investimento']].forEach(([v,l])=>mMed.append(new Option(l,v)));
+document.querySelector('#mNivel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mNivel=b.dataset.s;document.querySelectorAll('#mNivel button').forEach(x=>x.classList.toggle('on',x===b));mUf.style.display=mNivel==='uf'?'':'none';renderMapa();});
+mUf.addEventListener('change',renderMapa);mMed.addEventListener('change',renderMapa);
+const RAMP=['#eef6e9','#d3eccf','#a9dcae','#6cc488','#36a462','#1d7f45','#14532d'];
+function corQ(v,qs){if(!v)return 'var(--grid)';let i=0;while(i<qs.length&&v>qs[i])i++;return RAMP[Math.min(RAMP.length-1,i)];}
+function quantis(vals){const s=vals.filter(v=>v>0).sort((a,b)=>a-b);if(!s.length)return[];return [.15,.3,.45,.6,.75,.9].map(p=>s[Math.floor(p*(s.length-1))]);}
+async function renderMapa(){
+  const k=ia(S.ano),med=mMed.value,val=x=>med==='c'?(x.c[k]||0):med==='i'?(x.i[k]||0):(x.c[k]||0)+(x.i[k]||0);
+  const lbl={t:'crédito total',c:'custeio',i:'investimento'}[med];
+  if(!mUf.value)mUf.value=S.uf;
+  if(mNivel==='br'){
+    const g=window.GEO.BR,vals=Object.fromEntries(UFS.map(u=>[u,val(BR.ufs[u])])),qs=quantis(Object.values(vals));
+    $('#mapa').innerHTML=`<svg viewBox="${g.vb}">${Object.entries(g.p).map(([u,d])=>`<path d="${d}" data-u="${u}" fill="${corQ(vals[u],qs)}" class="${u===S.uf?'sel':''}"/>`).join('')}</svg>`;
+    $('#mapa').querySelectorAll('path').forEach(p=>{const u=p.dataset.u;p.addEventListener('mousemove',e=>showTip(`<b>${UFN[u]}</b><div class="ln"><span>${lbl} em ${anoLabel(S.ano)}</span><span class="tnum">${money(vals[u])}</span></div>`,e.clientX,e.clientY));p.addEventListener('mouseleave',hideTip);p.addEventListener('click',()=>{mNivel='uf';mUf.value=u;document.querySelectorAll('#mNivel button').forEach(x=>x.classList.toggle('on',x.dataset.s==='uf'));mUf.style.display='';renderMapa();});});
+    $('#mTit').textContent=`Estados que mais recebem (${lbl})`;$('#mSub').textContent=`${anoLabel(S.ano)} · toque num estado para ver os municípios`;
+    hbars($('#mTop'),UFS.map(u=>({n:UFN[u],v:vals[u],em:u})).sort((a,b)=>b.v-a.v).slice(0,12),{});return;
+  }
+  const uf=mUf.value;$('#mapa').innerHTML='<div class="loading"><span class="spin"></span>Carregando mapa…</div>';
+  const [g,d]=await Promise.all([loadGeo(uf),loadUF(uf)]);if(mUf.value!==uf)return;
+  const vals={};for(const [ib,x] of Object.entries(d.muns))vals[ib]=val(x);const qs=quantis(Object.values(vals));
+  $('#mapa').innerHTML=`<svg viewBox="${g.vb}">${Object.entries(g.p).map(([ib,dd])=>`<path d="${dd}" data-ib="${ib}" fill="${corQ(vals[ib],qs)}" class="${ib===S.ib?'sel':''}"/>`).join('')}</svg>`;
+  const sel=$('#mapa').querySelector('path.sel');if(sel)sel.parentNode.append(sel);
+  $('#mapa').querySelectorAll('path').forEach(p=>{const ib=p.dataset.ib,x=d.muns[ib],nm=x?x.n:(BR.muns[ib]||{}).n||'';p.addEventListener('mousemove',e=>{let h=`<b>${esc(nm)}</b><div class="ln"><span>${lbl} em ${anoLabel(S.ano)}</span><span class="tnum">${money(vals[ib]||0)}</span></div>`;if(x){const tp=Object.entries(x.pc).filter(([n])=>n!=='Outros').sort((a,b)=>(b[1][k]||0)-(a[1][k]||0))[0];if(tp&&tp[1][k])h+=`<div class="ln"><span>Principal cultura</span><span>${emo(tp[0])} ${esc(tp[0])}</span></div>`;}showTip(h,e.clientX,e.clientY);});p.addEventListener('mouseleave',hideTip);p.addEventListener('click',()=>{if(x){escolher(ib);ir('inicio');}});});
+  $('#mTit').textContent=`Quem mais recebe em ${UFN[uf]}`;$('#mSub').textContent=`${lbl} em ${anoLabel(S.ano)} · toque numa cidade para abrir`;
+  hbars($('#mTop'),Object.entries(vals).map(([ib,v])=>({ib,n:d.muns[ib].n,v,em:ib===S.ib?'📍':''})).sort((a,b)=>b.v-a.v).slice(0,12).map((x,i)=>({...x,em:x.em||(i+1)+'º'})),{click:x=>{escolher(x.ib);ir('inicio');}});
+}
+
+/* ---------- RANKING ---------- */
+const rUf=$('#rUf'),rMed=$('#rMed');UFS.forEach(u=>rUf.append(new Option(UFN[u],u)));
+[['t','Crédito total'],['c','Custeio'],['i','Investimento']].forEach(([v,l])=>rMed.append(new Option('Ordenar por: '+l,v)));
+let rSort={k:'v',dir:-1};
+[rUf,rMed].forEach(x=>x.addEventListener('change',renderRanking));$('#rBusca').addEventListener('input',renderRanking);
+async function linhasRanking(){
+  const uf=rUf.value||S.uf;const d=await loadUF(uf),k=ia(S.ano),kp=k-1,med=rMed.value||'t';
+  const val=(x,i)=>i<0?0:med==='c'?(x.c[i]||0):med==='i'?(x.i[i]||0):(x.c[i]||0)+(x.i[i]||0);
+  const rows=Object.entries(d.muns).map(([ib,x])=>{const tp=Object.entries(x.pc).filter(([n])=>n!=='Outros').sort((a,b)=>(b[1][k]||0)-(a[1][k]||0))[0];return {ib,n:x.n,v:val(x,k),vp:val(x,kp),c:x.c[k]||0,i:x.i[k]||0,cult:tp&&tp[1][k]?tp[0]:'—'};}).filter(r=>r.v>0||r.vp>0);
+  rows.sort((a,b)=>b.v-a.v);rows.forEach((r,i)=>r.pos=i+1);return {uf,rows};
+}
+async function renderRanking(){
+  if(!rUf.value)rUf.value=S.uf;const {uf,rows}=await linhasRanking();const q=norm($('#rBusca').value.trim());
+  let out=rows.filter(r=>!q||norm(r.n).includes(q));const k=rSort.k,d=rSort.dir;out.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k],'pt-BR'):a[k]-b[k])*d);
+  $('#rCount').textContent=`${out.length} municípios`;
+  const cols=[['pos','Posição',1],['n','Município'],['v','Total no ano',1],['c','Custeio',1],['i','Investimento',1],['var','vs ano anterior',1],['cult','Principal cultura']];
+  out.forEach(r=>r.var=r.vp?(r.v/r.vp-1)*100:null);
+  $('#rTab').innerHTML=`<thead><tr>${cols.map(c=>`<th data-k="${c[0]}" class="${c[2]?'num':''}">${c[1]}${rSort.k===c[0]?(rSort.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${out.slice(0,1000).map(r=>`<tr class="${r.ib===S.ib?'me':''}" data-ib="${r.ib}" style="cursor:pointer"><td class="num">${r.pos}º</td><td><b>${esc(r.n)}</b></td><td class="num">${money(r.v)}</td><td class="num">${money(r.c)}</td><td class="num">${money(r.i)}</td><td class="num ${r.var==null?'':r.var>=0?'up':'dn'}">${r.var==null?'—':(r.var>=0?'▲ ':'▼ ')+nf(Math.abs(r.var),0)+'%'}</td><td>${r.cult!=='—'?emo(r.cult)+' ':''}${esc(r.cult)}</td></tr>`).join('')}</tbody>`;
+  $('#rTab').querySelectorAll('th').forEach(th=>th.onclick=()=>{const kk=th.dataset.k==='pos'?'v':th.dataset.k;rSort={k:kk,dir:rSort.k===kk?-rSort.dir:(kk==='n'||kk==='cult'?1:-1)};renderRanking();});
+  $('#rTab').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{escolher(tr.dataset.ib);ir('inicio');});
+}
+$('#rCsv').addEventListener('click',async()=>{const {uf,rows}=await linhasRanking();const csv=['posicao;municipio;uf;total;custeio;investimento;principal_cultura;ano',...rows.map(r=>[r.pos,'"'+r.n+'"',uf,Math.round(r.v),Math.round(r.c),Math.round(r.i),'"'+r.cult+'"',S.ano].join(';'))].join('\n');const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})),download:`credito-rural-${uf}-${S.ano}.csv`});document.body.append(a);a.click();a.remove();});
+
+/* ---------- COMPARAR ---------- */
+let cmp=[];const CC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+function cmpPicker(){
+  const box=$('#cmpSel');box.innerHTML='';
+  cmp.forEach((ib,i)=>{const m=BR.muns[ib];const t=el('span',{class:'chip-h',style:`background:var(--card2);color:var(--ink);border:2px solid ${CC[i]}`},`${esc(m.n)} (${m.uf})${i?` <button style="all:unset;cursor:pointer;margin-left:4px;font-weight:800" data-x="${i}">✕</button>`:''}`);box.append(t);});
+  if(cmp.length<4){const w=el('div',{class:'search',style:'flex:0 1 300px'});w.innerHTML=`<input type="text" placeholder="+ adicionar cidade…" style="background:var(--card2);box-shadow:none;border:1px solid var(--line);padding-left:16px;color:var(--ink)"><div class="sugs"></div>`;box.append(w);
+    const inp=w.querySelector('input'),sg=w.querySelector('.sugs');let lst=[];inp.addEventListener('input',()=>{const q=norm(inp.value.trim());if(q.length<2){sg.style.display='none';return;}lst=MUNS.filter(m=>m.k.includes(q)&&!cmp.includes(m.ib)).sort((a,b)=>(a.k.startsWith(q)?0:1)-(b.k.startsWith(q)?0:1)||tot(b,NA-2)-tot(a,NA-2)).slice(0,8);sg.innerHTML=lst.map((m,i)=>`<button data-i="${i}">${esc(m.n)}<small>${m.uf}</small></button>`).join('');sg.style.display='block';});
+    sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cmp.push(lst[b.dataset.i].ib);renderComparar();}});}
+  box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{cmp.splice(+b.dataset.x,1);renderComparar();});
+}
+function vizinhos(){const d=window.UF_DADOS[S.uf];if(!d)return[];const k=ia(S.ano)-1>=0?ia(S.ano)-1:ia(S.ano);const me=tot(BR.muns[S.ib],k);return MUNS.filter(m=>m.uf===S.uf&&m.ib!==S.ib).sort((a,b)=>Math.abs(tot(a,k)-me)-Math.abs(tot(b,k)-me)).slice(0,2).map(m=>m.ib);}
+async function renderComparar(){
+  await loadUF(S.uf);if(!cmp.length||cmp[0]!==S.ib){cmp=[S.ib,...vizinhos()];}
+  cmpPicker();const ms=cmp.map(ib=>BR.muns[ib]);
+  lineChart($('#cmpChart'),{labels:ANOS.map(a=>a===ULT&&BR.ultimoMes<12?a+'*':String(a)),series:ms.map((m,i)=>({nome:`${m.n} (${m.uf})`,cor:CC[i],vals:ANOS.map((_,k)=>(m.c[k]||0)+(m.i[k]||0))})),height:320});
+  $('#cmpLeg').innerHTML=ms.map((m,i)=>`<span><i class="ln" style="background:${CC[i]}"></i>${esc(m.n)} (${m.uf})</span>`).join('')+(BR.ultimoMes<12?`<span>* ${ULT} até ${MES[BR.ultimoMes-1]}</span>`:'');
+  $('#cmpTab').innerHTML=`<thead><tr><th>Cidade</th>${ANOS.map(a=>`<th class="num">${a===ULT&&BR.ultimoMes<12?a+'*':a}</th>`).join('')}</tr></thead><tbody>${ms.map((m,i)=>`<tr><td><b style="color:${CC[i]}">●</b> ${esc(m.n)} (${m.uf})</td>${ANOS.map((_,k)=>`<td class="num">${money((m.c[k]||0)+(m.i[k]||0))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+
+/* ---------- render geral ---------- */
+const RENDER={inicio:renderInicio,culturas:renderCulturas,mapa:renderMapa,ranking:renderRanking,comparar:renderComparar};
+function render(){(RENDER[tela]||(()=>{}))()?.catch?.(e=>{console.error(e);document.querySelector('#v-'+tela).insertAdjacentHTML('afterbegin','<div class="card empty">Não consegui carregar os dados deste estado agora. Tente de novo em instantes.</div>');});}
+
+/* ---------- ajuda ---------- */
+const GLOSS=[['Crédito rural','Empréstimo com regras próprias para quem produz no campo, normalmente com juros menores que os do crédito comum.'],['Custeio','Dinheiro para bancar a safra ou a criação: sementes, adubo, defensivos, ração, combustível, mão de obra.'],['Investimento','Dinheiro para comprar o que dura vários anos: trator, colheitadeira, irrigação, galpão, curral, correção do solo.'],['Comercialização','Crédito para guardar e vender a produção na melhor hora. Não aparece neste painel por município.'],['Pronaf','Programa Nacional de Fortalecimento da Agricultura Familiar. Juros menores para o pequeno produtor.'],['Pronamp','Programa Nacional de Apoio ao Médio Produtor Rural.'],['Demais','Crédito sem programa especial (ou de outros programas). Costuma ser de produtores maiores e empresas.'],['SICOR','Sistema do Banco Central onde todo contrato de crédito rural é registrado.'],['Hectare (ha)','Medida de área: 10 mil m², mais ou menos um campo e meio de futebol. 1 alqueire mineiro = 4,84 ha.'],['Safra','O ciclo de plantar, cuidar e colher. O crédito costuma ser contratado antes do plantio.'],['Fornecedor de cana','Produtor que planta cana e vende para a usina. Ele aparece nos dados de crédito rural.'],['CPR','Cédula de Produto Rural: um título em que o produtor promete entregar a produção. Muito usada por grandes produtores e não entra nestes números.']];
+const FAQ=[['Dá pra saber quem pegou o crédito?','Não. O Banco Central não divulga CPF nem CNPJ por causa do sigilo bancário. O painel mostra totais por cidade, cultura e porte.'],['Por que a usina da minha cidade quase não aparece?','Usinas grandes se financiam mais por outras vias (exportação, CRA, debêntures, BNDES, CPR). O que aparece aqui é o crédito que chega no campo: fornecedores de cana, pecuaristas e produtores.'],['O valor é do município onde o produtor mora?','É do município onde fica a lavoura ou a criação financiada.'],['Por que o último ano parece menor?','Porque ainda não terminou: o ano corrente vai só até o último mês que o Banco Central divulgou.'],['Os valores estão corrigidos pela inflação?','Não, estão em reais da época. Uma parte do crescimento ao longo dos anos é só inflação.'],['De quanto em quanto tempo atualiza?','Um robô busca os dados novos uma vez por mês.']];
+function renderAjuda(t){document.querySelectorAll('#dTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const body=$('#dBody');
+  if(t==='como'){const ps=[['Escolha a sua cidade','Digite o nome dela na busca lá em cima. Funciona para qualquer município do Brasil.'],['Escolha o ano','Ao lado da busca. O ano atual vai até o último mês divulgado.'],['Veja para onde vai o dinheiro','Em "Minha cidade" estão o total, as culturas, quem pega o crédito e em que mês.'],['Explore as culturas','Toque numa cultura (cana, soja, gado…) para ver a evolução e as cidades que mais recebem.'],['Veja no mapa e no ranking','Compare a sua cidade com o resto do estado, ou o seu estado com o Brasil.'],['Na dúvida, toque no ?','Todo quadro tem uma explicação.']];
+    body.innerHTML=ps.map((p,i)=>`<div class="step"><span class="n">${i+1}</span><div><b>${p[0]}</b><span class="muted">${p[1]}</span></div></div>`).join('')+`<div style="margin-top:18px"><button class="btn" id="dTour">🧭 Fazer o tour guiado</button></div>`;$('#dTour').onclick=()=>{fecharAjuda();ir('inicio');setTimeout(tourStart,300);};}
+  else if(t==='glossario')body.innerHTML=GLOSS.map(g=>`<div class="gl-item"><b>${g[0]}</b><div class="muted">${g[1]}</div></div>`).join('');
+  else body.innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');}
+function abrirAjuda(){renderAjuda('como');$('#dBg').style.display='block';requestAnimationFrame(()=>$('#drawer').classList.add('open'));}
+function fecharAjuda(){$('#drawer').classList.remove('open');$('#dBg').style.display='none';}
+$('#btnAjuda').onclick=abrirAjuda;$('#dX').onclick=fecharAjuda;$('#dBg').onclick=fecharAjuda;$('#dTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderAjuda(b.dataset.t);});
+
+/* ---------- tour ---------- */
+const TOUR=[{sel:null,t:'Bem-vindo ao Raio-X do Crédito Rural! 🌾',p:'Em 30 segundos você aprende a usar. Aqui você vê quanto crédito rural chega no campo de qualquer cidade do Brasil.'},{sel:'#tourPicker',t:'1. Escolha a cidade e o ano',p:'Digite o nome da sua cidade e escolha o ano. Todo o painel muda junto.'},{sel:'#tourKpis',t:'2. O resumo',p:'Quanto chegou no ano, quantos contratos, quantos hectares e a posição da cidade no estado.'},{sel:'#tourCult',t:'3. Para onde vai o dinheiro',p:'As culturas que mais recebem crédito de custeio. Toque numa delas para ver os detalhes.'},{sel:'#tourEvo',t:'4. Ano a ano',p:'Veja se o crédito está crescendo ou caindo. Passe o mouse (ou toque) nas barras para ver os valores.'},{sel:'#btnAjuda',t:'5. Precisa de ajuda?',p:'Aqui tem o passo a passo, um glossário e as dúvidas mais comuns. E todo quadro tem um botão ?.'}];
+let tk=0,hole=null,tcard=null;
+function tourStart(){tk=0;if(!hole){hole=el('div',{class:'tour-hole'});tcard=el('div',{class:'tour-card'});document.body.append(hole,tcard);}hole.style.display=tcard.style.display='block';tourShow();}
+function tourEnd(){if(hole){hole.style.display='none';tcard.style.display='none';}try{localStorage.setItem('rx-tour','1');}catch(e){}}
+function tourShow(){const s=TOUR[tk],last=tk===TOUR.length-1;
+  tcard.innerHTML=`<h4>${s.t}</h4><p>${s.p}</p><div class="ft"><div class="dots">${TOUR.map((_,i)=>`<i class="${i===tk?'on':''}"></i>`).join('')}</div><div style="display:flex;gap:8px"><button class="btn ghost" id="tSkip">${tk===0?'Pular':'Voltar'}</button><button class="btn" id="tNext">${last?'Começar':'Próximo'}</button></div></div>`;
+  $('#tSkip').onclick=()=>{if(tk===0)tourEnd();else{tk--;tourShow();}};$('#tNext').onclick=()=>{if(last)tourEnd();else{tk++;tourShow();}};
+  const tg=s.sel&&$(s.sel);if(!tg){hole.style.cssText='display:block;left:50%;top:50%;width:0;height:0';tcard.style.left=(innerWidth-tcard.offsetWidth)/2+'px';tcard.style.top=Math.max(20,innerHeight/2-tcard.offsetHeight/2)+'px';return;}
+  const big=tg.offsetHeight>innerHeight*.55;tg.scrollIntoView({block:big?'start':'center',behavior:'instant'});
+  requestAnimationFrame(()=>{const r=tg.getBoundingClientRect(),pad=8;hole.style.cssText=`display:block;left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;const w=tcard.offsetWidth,h=tcard.offsetHeight,foot=innerWidth<=1020?100:12;let top=r.bottom+16;if(top+h>innerHeight-foot)top=r.top-h-16;if(top<10)top=innerHeight-h-foot;let left=r.left+r.width/2-w/2;left=Math.max(12,Math.min(left,innerWidth-w-12));tcard.style.left=left+'px';tcard.style.top=top+'px';});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(hole&&hole.style.display==='block')tourEnd();fecharAjuda();if(document.body.classList.contains('tv'))tv(false);}});
+
+/* ---------- TV e tema ---------- */
+let tvT=null,tvR=null;
+function tv(on){document.body.classList.toggle('tv',on);clearInterval(tvT);cancelAnimationFrame(tvR);if(!on){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});ir(tela);return;}
+  try{document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}const seq=['inicio','culturas','mapa','comparar'];let k=0,t0;const DUR=15000;const passo=()=>{ir(seq[k%seq.length],false);k++;t0=performance.now();};const pr=n=>{$('#tvProg').style.width=Math.min(100,(n-t0)/DUR*100)+'%';tvR=requestAnimationFrame(pr);};passo();tvR=requestAnimationFrame(pr);tvT=setInterval(passo,DUR);}
+$('#tvExit').onclick=()=>tv(false);
+function tema(t){document.documentElement.dataset.theme=t;$('#mTema').textContent=t==='dark'?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('rx-tema',t);}catch(e){}render();}
+try{if(localStorage.getItem('rx-tema')==='dark')tema('dark');}catch(e){}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,180);});
+
+/* ---------- início ---------- */
+const [hv,hib]=location.hash.slice(1).split('&');
+let ini=hib&&BR.muns[hib]?hib:null;try{ini=ini||localStorage.getItem('rx-mun');}catch(e){}
+if(!ini||!BR.muns[ini])ini=BR.muns['3134400']?'3134400':MUNS.sort((a,b)=>tot(b,NA-2)-tot(a,NA-2))[0].ib;
+escolher(ini);ir(HERO[hv]?hv:'inicio',false);
+let viu=false;try{viu=localStorage.getItem('rx-tour')==='1';}catch(e){}
+if(!viu&&!/notour/.test(location.search))setTimeout(tourStart,800);
+})();
+</script>
+</body>
+</html>

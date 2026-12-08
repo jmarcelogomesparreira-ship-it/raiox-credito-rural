@@ -377,7 +377,7 @@ body.tv .tvexit{display:block}
   <section class="view" id="v-comparar">
     <div class="card">
       <h2>Compare até 4 cidades <button class="q" data-h="comparar">?</button></h2>
-      <p class="sub">Escolha cidades de qualquer estado. A primeira é a cidade selecionada no topo.</p>
+      <p class="sub">Começa com a cidade escolhida lá em cima e duas vizinhas. Toque no ✕ para tirar qualquer uma ou adicione cidades de qualquer estado.</p>
       <div class="filters" id="cmpSel"></div>
       <div class="chart" id="cmpChart"></div>
       <div class="legend" id="cmpLeg"></div>
@@ -679,10 +679,10 @@ async function renderRanking(){
 $('#rCsv').addEventListener('click',async()=>{const {uf,rows}=await linhasRanking();const csv=['posicao;municipio;uf;total;custeio;investimento;principal_cultura;ano',...rows.map(r=>[r.pos,'"'+r.n+'"',uf,Math.round(r.v),Math.round(r.c),Math.round(r.i),'"'+r.cult+'"',S.ano].join(';'))].join('\n');const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})),download:`credito-rural-${uf}-${S.ano}.csv`});document.body.append(a);a.click();a.remove();});
 
 /* ---------- COMPARAR ---------- */
-let cmp=[];const CC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+let cmp=[],cmpIb=null;const CC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
 function cmpPicker(){
   const box=$('#cmpSel');box.innerHTML='';
-  cmp.forEach((ib,i)=>{const m=BR.muns[ib];const t=el('span',{class:'chip-h',style:`background:var(--card2);color:var(--ink);border:2px solid ${CC[i]}`},`${esc(m.n)} (${m.uf})${i?` <button style="all:unset;cursor:pointer;margin-left:4px;font-weight:800" data-x="${i}">✕</button>`:''}`);box.append(t);});
+  cmp.forEach((ib,i)=>{const m=BR.muns[ib];const t=el('span',{class:'chip-h',style:`background:var(--card2);color:var(--ink);border:2px solid ${CC[i]}`},`${esc(m.n)} (${m.uf})${cmp.length>1?` <button style="all:unset;cursor:pointer;margin-left:4px;font-weight:800;padding:2px 4px" data-x="${i}" aria-label="Remover ${esc(m.n)}">✕</button>`:''}`);box.append(t);});
   if(cmp.length<4){const w=el('div',{class:'search',style:'flex:0 1 300px'});w.innerHTML=`<input type="text" placeholder="+ adicionar cidade…" style="background:var(--card2);box-shadow:none;border:1px solid var(--line);padding-left:16px;color:var(--ink)"><div class="sugs"></div>`;box.append(w);
     const inp=w.querySelector('input'),sg=w.querySelector('.sugs');let lst=[];inp.addEventListener('input',()=>{const q=norm(inp.value.trim());if(q.length<2){sg.style.display='none';return;}lst=MUNS.filter(m=>m.k.includes(q)&&!cmp.includes(m.ib)).sort((a,b)=>(a.k.startsWith(q)?0:1)-(b.k.startsWith(q)?0:1)||tot(b,NA-2)-tot(a,NA-2)).slice(0,8);sg.innerHTML=lst.map((m,i)=>`<button data-i="${i}">${esc(m.n)}<small>${m.uf}</small></button>`).join('');sg.style.display='block';});
     sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cmp.push(lst[b.dataset.i].ib);renderComparar();}});}
@@ -690,7 +690,7 @@ function cmpPicker(){
 }
 function vizinhos(){const d=window.UF_DADOS[S.uf];if(!d)return[];const k=ia(S.ano)-1>=0?ia(S.ano)-1:ia(S.ano);const me=tot(BR.muns[S.ib],k);return MUNS.filter(m=>m.uf===S.uf&&m.ib!==S.ib).sort((a,b)=>Math.abs(tot(a,k)-me)-Math.abs(tot(b,k)-me)).slice(0,2).map(m=>m.ib);}
 async function renderComparar(){
-  await loadUF(S.uf);if(!cmp.length||cmp[0]!==S.ib){cmp=[S.ib,...vizinhos()];}
+  await loadUF(S.uf);if(!cmp.length||cmpIb!==S.ib){cmp=[S.ib,...vizinhos()];cmpIb=S.ib;}
   cmpPicker();const ms=cmp.map(ib=>BR.muns[ib]);
   lineChart($('#cmpChart'),{labels:ANOS.map(a=>a===ULT&&BR.ultimoMes<12?a+'*':String(a)),series:ms.map((m,i)=>({nome:`${m.n} (${m.uf})`,cor:CC[i],vals:ANOS.map((_,k)=>(m.c[k]||0)+(m.i[k]||0))})),height:320});
   $('#cmpLeg').innerHTML=ms.map((m,i)=>`<span><i class="ln" style="background:${CC[i]}"></i>${esc(m.n)} (${m.uf})</span>`).join('')+(BR.ultimoMes<12?`<span>* ${ULT} até ${MES[BR.ultimoMes-1]}</span>`:'');

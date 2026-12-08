@@ -733,7 +733,7 @@ function tv(on){document.body.classList.toggle('tv',on);clearInterval(tvT);cance
 $('#tvExit').onclick=()=>tv(false);
 function tema(t){document.documentElement.dataset.theme=t;$('#mTema').textContent=t==='dark'?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('rx-tema',t);}catch(e){}render();}
 try{if(localStorage.getItem('rx-tema')==='dark')tema('dark');}catch(e){}
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,180);});
+let rz,rzW=innerWidth;addEventListener('resize',()=>{/* teclado do celular muda só a altura: não redesenhar (senão a caixa de texto some e o teclado fecha) */if(innerWidth===rzW)return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='SELECT'||a.tagName==='TEXTAREA'))return;rzW=innerWidth;clearTimeout(rz);rz=setTimeout(render,180);});
 
 /* ---------- início ---------- */
 const [hv,hib]=location.hash.slice(1).split('&');
